@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Square | Software Products and Technology</title>
+  <meta name="description" content="Open Square is a product-based software company building useful, reliable and accessible software across multiple industries.">
+  <meta name="theme-color" content="#0a0a0c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Open Square | Software Products and Technology">
+  <meta property="og:description" content="Useful software, built around real needs.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0c'/%3E%3Cpath d='M17 7H7v18h18V15' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Crect x='20' y='4' width='8' height='8' fill='%23d91531'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Icon library: each icon is defined once and reused with <use> -->
+  <svg class="icon-library" aria-hidden="true" focusable="false">
+    <symbol id="logo-mark" viewBox="0 0 32 32">
+      <path d="M17 6H5v21h21V15" fill="none" stroke="currentColor" stroke-width="3.5"/>
+      <rect x="21" y="2" width="9" height="9" fill="#d91531"/>
+    </symbol>
+    <symbol id="i-productivity" viewBox="0 0 24 24">
+      <path d="M4 4h16v16H4zM4 9h16M8 13h2M14 13h2M8 17h2M14 17h2"/>
+    </symbol>
+    <symbol id="i-education" viewBox="0 0 24 24">
+      <path d="M2 9l10-5 10 5-10 5zM6 11.5V17c3.500 3 8.500 3 12 0v-5.500M22 9v6"/>
+    </symbol>
+    <symbol id="i-ai" viewBox="0 0 24 24">
+      <path d="M7 7h10v10H7zM10 10h4v4h-4zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/>
+    </symbol>
+    <symbol id="i-business" viewBox="0 0 24 24">
+      <path d="M3 8h18v12H3zM8 8V4h8v4M3 13h18M10 13v2h4v-2"/>
+    </symbol>
+    <symbol id="i-games" viewBox="0 0 24 24">
+      <path d="M6 21h12M8 21v-3h8v3M9 18l1-6H8l-1-5h3V4h4v3h3l-1 5h-2l1 6"/>
+    </symbol>
+    <symbol id="i-creative" viewBox="0 0 24 24">
+      <path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4M13 20h8"/>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24">
+      <path d="M3 5h18v14H3zM3 6l9 7 9-7"/>
+    </symbol>
+    <symbol id="i-code" viewBox="0 0 24 24">
+      <path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Open Square home">
+        <svg class="brand-mark" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <span>Open Square</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-menu" id="nav-menu" aria-label="Main">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#divisions">Divisions</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> SOFTWARE PRODUCTS &amp; TECHNOLOGY</p>
+          <h1 id="hero-title">Useful software. Thoughtfully built.</h1>
+          <p class="hero-lead">Open Square creates digital products designed around real needs. We are beginning with practical tools for calculation and learning, with the ambition to build across more fields over time.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#products">Explore Products</a>
+            <a class="btn btn-outline" href="#about">About Open Square</a>
+          </div>
+        </div>
+
+        <!-- The "open square": six areas of focus and space for what comes next -->
+        <div class="hero-visual">
+          <div class="board">
+            <span class="board-key" aria-hidden="true"></span>
+            <ul class="board-grid" aria-label="Open Square software areas">
+              <li><a class="tile tile-active" href="#div-productivity"><svg class="icon" aria-hidden="true"><use href="#i-productivity"/></svg><span>Productivity</span></a></li>
+              <li><a class="tile" href="#div-education"><svg class="icon" aria-hidden="true"><use href="#i-education"/></svg><span>Education</span></a></li>
+              <li><a class="tile" href="#div-ai"><svg class="icon" aria-hidden="true"><use href="#i-ai"/></svg><span>AI</span></a></li>
+              <li><a class="tile" href="#div-business"><svg class="icon" aria-hidden="true"><use href="#i-business"/></svg><span>Business</span></a></li>
+              <li><a class="tile" href="#div-games"><svg class="icon" aria-hidden="true"><use href="#i-games"/></svg><span>Games</span></a></li>
+              <li><a class="tile" href="#div-creative"><svg class="icon" aria-hidden="true"><use href="#i-creative"/></svg><span>Creative</span></a></li>
+              <li aria-hidden="true"><span class="tile tile-empty"></span></li>
+              <li aria-hidden="true"><span class="tile tile-empty"></span></li>
+              <li aria-hidden="true"><span class="tile tile-empty"></span></li>
+            </ul>
+          </div>
+          <p class="board-caption">Red marks where we are building first. Dashed squares are room to grow.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section section-alt" id="about" aria-labelledby="about-title">
+      <div class="container split">
+        <div>
+          <h2 id="about-title">About Open Square</h2>
+          <p class="lead">We are an independent software brand focused on creating and publishing our own digital products.</p>
+          <p class="mission">Our purpose is simple: make software that is useful, dependable and easier to use.</p>
+        </div>
+        <dl class="approach">
+          <div>
+            <dt>Start with a real problem</dt>
+            <dd>Each product should have a clear job and a clear person it helps.</dd>
+          </div>
+          <div>
+            <dt>Make it reliable</dt>
+            <dd>We value software that behaves as expected and is easy to understand.</dd>
+          </div>
+          <div>
+            <dt>Keep it accessible</dt>
+            <dd>Good tools should be comfortable to use on a small phone as well as a large screen.</dd>
+          </div>
+          <div>
+            <dt>Keep improving</dt>
+            <dd>Releasing a product is the start of the work. We plan to refine what we build.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section class="section" id="products" aria-labelledby="products-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="products-title">Our first products</h2>
+          <p>Our product work starts with practical problems. Here is what is in development and what we are considering next.</p>
+        </div>
+        <div class="products">
+          <article class="product product-featured">
+            <div class="art art-calculator" aria-hidden="true">
+              <div class="calc">
+                <div class="calc-screen"><small>sin 30°</small><strong>0.5</strong></div>
+                <div class="calc-keys">
+                  <span>sin</span><span>cos</span><span>tan</span><span>√</span>
+                  <span>7</span><span>8</span><span>9</span><span>÷</span>
+                  <span>4</span><span>5</span><span>6</span><span>×</span>
+                  <span>1</span><span>2</span><span>3</span><span class="key-equals">=</span>
+                </div>
+              </div>
+            </div>
+            <div class="product-body">
+              <p class="status status-active">In Development</p>
+              <h3>Scientific Calculator</h3>
+              <p class="category">Productivity &amp; Utilities</p>
+              <p>A scientific calculator designed to make mathematical calculations convenient.</p>
+              <button class="btn btn-disabled" type="button" disabled>Not yet available</button>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="art art-converter" aria-hidden="true">
+              <span class="unit"><strong>1</strong> km</span>
+              <span class="swap">⇄</span>
+              <span class="unit"><strong>1000</strong> m</span>
+            </div>
+            <div class="product-body">
+              <p class="status">Planned</p>
+              <h3>Unit Converter</h3>
+              <p class="category">Productivity &amp; Utilities</p>
+              <p>A convenient tool for converting different measurement units.</p>
+              <button class="btn btn-disabled" type="button" disabled>Not yet available</button>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="art art-practice" aria-hidden="true">
+              <span class="question">3x + 4 = 19</span>
+              <span class="answer">x = 5</span>
+            </div>
+            <div class="product-body">
+              <p class="status">Planned</p>
+              <h3>Math Practice Platform</h3>
+              <p class="category">Education &amp; Learning</p>
+              <p>An educational platform designed to help students practise mathematics.</p>
+              <button class="btn btn-disabled" type="button" disabled>Not yet available</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Divisions -->
+    <section class="section section-alt" id="divisions" aria-labelledby="divisions-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="divisions-title">Software divisions</h2>
+          <p>Our interests span several fields. These divisions describe our areas of focus, not a claim that products in each area are already available.</p>
+        </div>
+        <ul class="divisions">
+          <li class="division" id="div-productivity">
+            <svg class="icon" aria-hidden="true"><use href="#i-productivity"/></svg>
+            <h3>Productivity &amp; Utilities</h3>
+            <p>Calculators, unit converters, everyday digital tools and productivity apps.</p>
+            <p class="stage stage-active">Calculator in development</p>
+          </li>
+          <li class="division" id="div-education">
+            <svg class="icon" aria-hidden="true"><use href="#i-education"/></svg>
+            <h3>Education &amp; Learning</h3>
+            <p>Educational apps, mathematics tools, quiz platforms and learning software.</p>
+            <p class="stage">Practice platform planned</p>
+          </li>
+          <li class="division" id="div-ai">
+            <svg class="icon" aria-hidden="true"><use href="#i-ai"/></svg>
+            <h3>Artificial Intelligence</h3>
+            <p>AI-powered applications, intelligent assistants and automation tools.</p>
+            <p class="stage">Future area</p>
+          </li>
+          <li class="division" id="div-business">
+            <svg class="icon" aria-hidden="true"><use href="#i-business"/></svg>
+            <h3>Business &amp; Enterprise</h3>
+            <p>Business management, inventory, billing and workplace productivity software.</p>
+            <p class="stage">Future area</p>
+          </li>
+          <li class="division" id="div-games">
+            <svg class="icon" aria-hidden="true"><use href="#i-games"/></svg>
+            <h3>Games &amp; Interactive Software</h3>
+            <p>Strategy games, chess applications and interactive experiences.</p>
+            <p class="stage">Future area</p>
+          </li>
+          <li class="division" id="div-creative">
+            <svg class="icon" aria-hidden="true"><use href="#i-creative"/></svg>
+            <h3>Creative &amp; Communication</h3>
+            <p>Writing applications, presentation tools and creative utilities.</p>
+            <p class="stage">Future area</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Vision -->
+    <section class="section vision" id="vision" aria-labelledby="vision-title">
+      <div class="container">
+        <p class="eyebrow eyebrow-light"><span></span> THE OPEN SQUARE APPROACH</p>
+        <h2 id="vision-title">Build with purpose. Improve with every release.</h2>
+        <p class="vision-lead">We aim to grow into a software company known for products that solve real problems, respect people's time and earn their trust.</p>
+        <ul class="principles">
+          <li>
+            <h3>Innovation with a purpose</h3>
+            <p>Try new ideas when they make a task simpler or clearer.</p>
+          </li>
+          <li>
+            <h3>Useful technology</h3>
+            <p>Judge a product by the problem it solves for the person using it.</p>
+          </li>
+          <li>
+            <h3>Continuous improvement</h3>
+            <p>Learn from each release and make the next version better.</p>
+          </li>
+          <li>
+            <h3>Many industries</h3>
+            <p>Grow carefully into new fields where good software can serve people.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container split">
+        <div>
+          <h2 id="contact-title">Get in touch</h2>
+          <p class="lead">Have feedback about a product or an idea for a problem software could solve? Get in touch through our public channels.</p>
+        </div>
+        <ul class="contact-list">
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+            <div>
+              <h3>Email</h3>
+              <p id="email-slot">Our email address will be added soon.</p>
+            </div>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
+            <div>
+              <h3>GitHub</h3>
+              <p><a href="https://github.com/OpenSquareOfficial" target="_blank" rel="noopener noreferrer">github.com/OpenSquareOfficial<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="#home" aria-label="Open Square home">
+          <svg class="brand-mark" aria-hidden="true"><use href="#logo-mark"/></svg>
+          <span>Open Square</span>
+        </a>
+        <p>Useful software, built around real needs.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#divisions">Divisions</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="https://github.com/OpenSquareOfficial" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container">
+      <p class="copyright">© <span id="year">2026</span> Open Square. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
