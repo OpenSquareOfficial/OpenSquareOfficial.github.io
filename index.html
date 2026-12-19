@@ -16,7 +16,7 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Icon library: each icon is defined once and reused with <use> -->
+  <!-- Icon library -->
   <svg class="icon-library" aria-hidden="true" focusable="false">
     <symbol id="logo-mark" viewBox="0 0 32 32">
       <path d="M17 6H5v21h21V15" fill="none" stroke="currentColor" stroke-width="3.5"/>
@@ -83,7 +83,6 @@
           </div>
         </div>
 
-        <!-- The "open square": six areas of focus and space for what comes next -->
         <div class="hero-visual">
           <div class="board">
             <span class="board-key" aria-hidden="true"></span>
@@ -138,30 +137,36 @@
       <div class="container">
         <div class="section-head">
           <h2 id="products-title">Our first products</h2>
-          <p>Our product work starts with practical problems. Here is what is in development and what we are considering next.</p>
+          <p>Our product work starts with practical problems. Explore our published product and see what we are planning next.</p>
         </div>
+
         <div class="products">
+          <!-- Published Scientific Calculator -->
           <article class="product product-featured">
-            <div class="art art-calculator" aria-hidden="true">
-              <div class="calc">
-                <div class="calc-screen"><small>sin 30°</small><strong>0.5</strong></div>
-                <div class="calc-keys">
-                  <span>sin</span><span>cos</span><span>tan</span><span>√</span>
-                  <span>7</span><span>8</span><span>9</span><span>÷</span>
-                  <span>4</span><span>5</span><span>6</span><span>×</span>
-                  <span>1</span><span>2</span><span>3</span><span class="key-equals">=</span>
+            <a class="calculator-art-link" href="https://opensquareofficial.github.io/calc0.1.opensquare/" target="_blank" rel="noopener noreferrer" aria-label="Open Scientific Calculator">
+              <div class="art art-calculator" aria-hidden="true">
+                <div class="calc">
+                  <div class="calc-screen"><small>sin 30°</small><strong>0.5</strong></div>
+                  <div class="calc-keys">
+                    <span>sin</span><span>cos</span><span>tan</span><span>√</span>
+                    <span>7</span><span>8</span><span>9</span><span>÷</span>
+                    <span>4</span><span>5</span><span>6</span><span>×</span>
+                    <span>1</span><span>2</span><span>3</span><span class="key-equals">=</span>
+                  </div>
                 </div>
               </div>
-            </div>
+            </a>
             <div class="product-body">
-              <p class="status status-active">In Development</p>
+              <p class="status status-active">Created</p>
               <h3>Scientific Calculator</h3>
               <p class="category">Productivity &amp; Utilities</p>
-              <p>A scientific calculator designed to make mathematical calculations convenient.</p>
-              <button class="btn btn-disabled" type="button" disabled>Not yet available</button>
+              <p>A browser-based scientific calculator designed to make mathematical calculations convenient and accessible.</p>
+              <a class="btn btn-primary" href="https://opensquareofficial.github.io/calc0.1.opensquare/" target="_blank" rel="noopener noreferrer">Open Calculator ↗</a>
+              <p class="product-url"><a href="https://opensquareofficial.github.io/calc0.1.opensquare/" target="_blank" rel="noopener noreferrer">Visit Calculator Website</a></p>
             </div>
           </article>
 
+          <!-- Planned Unit Converter -->
           <article class="product">
             <div class="art art-converter" aria-hidden="true">
               <span class="unit"><strong>1</strong> km</span>
@@ -177,6 +182,7 @@
             </div>
           </article>
 
+          <!-- Planned Math Practice Platform -->
           <article class="product">
             <div class="art art-practice" aria-hidden="true">
               <span class="question">3x + 4 = 19</span>
@@ -206,7 +212,7 @@
             <svg class="icon" aria-hidden="true"><use href="#i-productivity"/></svg>
             <h3>Productivity &amp; Utilities</h3>
             <p>Calculators, unit converters, everyday digital tools and productivity apps.</p>
-            <p class="stage stage-active">Calculator in development</p>
+            <p class="stage stage-active">Scientific Calculator created</p>
           </li>
           <li class="division" id="div-education">
             <svg class="icon" aria-hidden="true"><use href="#i-education"/></svg>
@@ -281,7 +287,7 @@
             <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
             <div>
               <h3>Email</h3>
-              <p id="email-slot">Our email address will be added soon.</p>
+              <p id="email-slot">opensquare.com@gmail.com</p>
             </div>
           </li>
           <li>
