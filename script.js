@@ -2,8 +2,8 @@
 (function () {
   "use strict";
 
-  // Add your public email address between the quotes when you have one.
-  var CONTACT_EMAIL = "";
+  // Official Open Square contact email
+  var CONTACT_EMAIL = "opensquare.com@gmail.com";
 
   var header = document.getElementById("site-header");
   var toggle = document.querySelector(".menu-toggle");
@@ -36,7 +36,7 @@
     }
   });
 
-  // Close with the Escape key and return focus to the button
+  // Close with Escape and return focus to the button
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && isMenuOpen()) {
       setMenu(false);
@@ -74,7 +74,11 @@
 
   function updateOnScroll() {
     var marker = window.scrollY + window.innerHeight * 0.35;
-    var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+
+    var atBottom =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 2;
+
     var current = 0;
 
     sections.forEach(function (section, index) {
@@ -112,11 +116,15 @@
   /* ---------- Contact email ---------- */
   if (CONTACT_EMAIL) {
     var emailLink = document.createElement("a");
+
     emailLink.href = "mailto:" + CONTACT_EMAIL;
     emailLink.textContent = CONTACT_EMAIL;
+
     document.getElementById("email-slot").replaceChildren(emailLink);
   }
 
   /* ---------- Copyright year ---------- */
-  document.getElementById("year").textContent = new Date().getFullYear();
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
 })();
