@@ -259,7 +259,7 @@
 
           <p>
             Our product work starts with practical problems.
-            Explore our published product and see what we are planning next.
+            Explore our created products and see what we are planning next.
           </p>
         </div>
 
@@ -323,32 +323,61 @@
                 </a>
               </p>
 
+              <button class="btn btn-outline" type="button"
+                onclick="copyProductUrl('https://opensquareofficial.github.io/calc0.1.opensquare/', this)">
+                Copy URL
+              </button>
+              <span class="copy-status" aria-live="polite"></span>
+
             </div>
           </article>
 
 
-          <!-- Planned Unit Converter -->
+          <!-- Created Unit Converter -->
           <article class="product">
 
-            <div class="art art-converter" aria-hidden="true">
-              <span class="unit"><strong>1</strong> km</span>
-              <span class="swap">⇄</span>
-              <span class="unit"><strong>1000</strong> m</span>
-            </div>
+            <a class="calculator-art-link"
+              href="https://opensquareofficial.github.io/OpenSquareConvert.github.io/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open Open Square Convert">
+              <div class="art art-converter" aria-hidden="true">
+                <span class="unit"><strong>1</strong> km</span>
+                <span class="swap">⇄</span>
+                <span class="unit"><strong>1000</strong> m</span>
+              </div>
+            </a>
 
             <div class="product-body">
 
-              <p class="status">Planned</p>
+              <p class="status status-active">Created</p>
 
-              <h3>Unit Converter</h3>
+              <h3>Open Square Convert</h3>
 
               <p class="category">Productivity &amp; Utilities</p>
 
               <p>A convenient tool for converting different measurement units.</p>
 
-              <button class="btn btn-disabled" type="button" disabled>
-                Not yet available
+              <a class="btn btn-primary"
+                href="https://opensquareofficial.github.io/OpenSquareConvert.github.io/"
+                target="_blank"
+                rel="noopener noreferrer">
+                Open Converter ↗
+              </a>
+
+              <p class="product-url">
+                <a href="https://opensquareofficial.github.io/OpenSquareConvert.github.io/"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  Visit Converter Website
+                </a>
+              </p>
+
+              <button class="btn btn-outline" type="button"
+                onclick="copyProductUrl('https://opensquareofficial.github.io/OpenSquareConvert.github.io/', this)">
+                Copy URL
               </button>
+              <span class="copy-status" aria-live="polite"></span>
 
             </div>
           </article>
@@ -409,7 +438,7 @@
             <svg class="icon" aria-hidden="true"><use href="#i-productivity"/></svg>
             <h3>Productivity &amp; Utilities</h3>
             <p>Calculators, unit converters, everyday digital tools and productivity apps.</p>
-            <p class="stage stage-active">Scientific Calculator created</p>
+            <p class="stage stage-active">Scientific Calculator and Open Square Convert created</p>
           </li>
 
           <li class="division" id="div-education">
@@ -648,5 +677,17 @@
 
   </footer>
 
-</body>
+
+  <script>
+    async function copyProductUrl(url, button) {
+      const status = button.nextElementSibling;
+      try {
+        await navigator.clipboard.writeText(url);
+        status.textContent = "URL copied!";
+      } catch (error) {
+        status.textContent = "Copy unavailable. Please copy the website link manually.";
+      }
+    }
+  </script>
+\n</body>
 </html>
