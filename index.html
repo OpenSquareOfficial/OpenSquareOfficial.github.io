@@ -6,17 +6,150 @@
 
   <title>Open Square | Software Products and Technology</title>
 
-  <meta name="description" content="Open Square is a product-based software company building useful, reliable and accessible software across multiple industries.">
+  <meta name="description" content="Open Square builds useful, reliable and accessible software, including productivity tools, calculators and digital products across multiple fields.">
 
   <meta name="theme-color" content="#0a0a0c">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Open Square | Software Products and Technology">
-  <meta property="og:description" content="Useful software, built around real needs.">
+  <meta property="og:description" content="Explore Open Square products for productivity, calculation and everyday digital work.">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0c'/%3E%3Cpath d='M17 7H7v18h18V15' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Crect x='20' y='4' width='8' height='8' fill='%23d91531'/%3E%3C/svg%3E">
 
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    .art-flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(14px, 3vw, 26px);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(217, 21, 49, .17), transparent 38%),
+        linear-gradient(145deg, #171719, #09090b);
+    }
+    .flow-preview {
+      width: min(100%, 390px);
+      padding: clamp(13px, 2.4vw, 20px);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 13px;
+      background: #101012;
+      color: #f5f5f5;
+      box-shadow: 0 14px 35px rgba(0,0,0,.35);
+      text-align: left;
+      font-family: inherit;
+    }
+    .flow-preview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,.09);
+    }
+    .flow-preview-brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .14em;
+    }
+    .flow-preview-brand i {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      background: #d91531;
+    }
+    .flow-preview-date {
+      color: #85858d;
+      font-size: 8px;
+      letter-spacing: .12em;
+    }
+    .flow-preview-heading {
+      margin: 14px 0;
+      color: #aaaab2;
+      font-size: clamp(13px, 2vw, 17px);
+    }
+    .flow-preview-heading b { color: #fff; }
+    .flow-preview-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 9px;
+    }
+    .flow-preview-panel {
+      min-width: 0;
+      padding: 10px;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 8px;
+      background: #19191d;
+    }
+    .flow-preview-panel small {
+      display: block;
+      margin-bottom: 9px;
+      color: #96969f;
+      font-size: 8px;
+      letter-spacing: .08em;
+    }
+    .flow-tasks > span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 8px 0;
+      color: #e5e5e8;
+      font-size: 9px;
+    }
+    .flow-check, .flow-empty {
+      display: inline-flex;
+      flex: 0 0 12px;
+      width: 12px;
+      height: 12px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #d91531;
+      border-radius: 3px;
+      color: #fff;
+      background: #d91531;
+      font-size: 8px;
+      font-style: normal;
+    }
+    .flow-empty { background: transparent; }
+    .flow-preview-side { display: grid; gap: 9px; }
+    .flow-preview-side strong {
+      display: block;
+      font-size: clamp(17px, 2.7vw, 23px);
+      letter-spacing: .03em;
+    }
+    .flow-preview-side em {
+      color: #a5a5ad;
+      font-size: 7px;
+      font-style: normal;
+      letter-spacing: .1em;
+    }
+    .flow-goal strong { font-size: 11px; }
+    .flow-goal > span {
+      display: block;
+      height: 5px;
+      margin-top: 9px;
+      overflow: hidden;
+      border-radius: 5px;
+      background: #34343a;
+    }
+    .flow-goal > span i {
+      display: block;
+      width: 72%;
+      height: 100%;
+      border-radius: inherit;
+      background: #d91531;
+    }
+    @media (max-width: 380px) {
+      .flow-preview-grid { grid-template-columns: 1fr; }
+      .flow-preview-side { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+
 
   <script src="script.js" defer></script>
 
@@ -125,8 +258,8 @@
 
           <p class="hero-lead">
             Open Square creates digital products designed around real needs.
-            We are beginning with practical tools for calculation and learning,
-            with the ambition to build across more fields over time.
+            We are building practical digital tools for productivity, calculation and learning,
+            with the ambition to create useful software across more fields over time.
           </p>
 
           <div class="actions">
@@ -255,11 +388,10 @@
       <div class="container">
 
         <div class="section-head">
-          <h2 id="products-title">Our first products</h2>
+          <h2 id="products-title">Our Products</h2>
 
           <p>
-            Our product work starts with practical problems.
-            Explore our created products and see what we are planning next.
+            Explore the software we have created to make everyday tasks simpler, more organized and more accessible.
           </p>
         </div>
 
@@ -383,6 +515,85 @@
           </article>
 
 
+          <!-- Created Productivity Workspace -->
+          <article class="product">
+
+            <a class="calculator-art-link"
+              href="https://opensquareofficial.github.io/OpenSquareFlow/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open Open Square Flow">
+              <div class="art art-flow" aria-hidden="true">
+                <div class="flow-preview">
+                  <div class="flow-preview-top">
+                    <span class="flow-preview-brand"><i></i> FLOW</span>
+                    <span class="flow-preview-date">MY WORKSPACE</span>
+                  </div>
+                  <div class="flow-preview-heading">Good day. <b>Make it count.</b></div>
+                  <div class="flow-preview-grid">
+                    <div class="flow-preview-panel flow-tasks">
+                      <small>TODAY'S TASKS</small>
+                      <span><i class="flow-check">✓</i> Plan the day</span>
+                      <span><i class="flow-check">✓</i> Finish a project</span>
+                      <span><i class="flow-empty"></i> Review progress</span>
+                    </div>
+                    <div class="flow-preview-side">
+                      <div class="flow-preview-panel">
+                        <small>FOCUS SESSION</small>
+                        <strong>25:00</strong>
+                        <em>STAY FOCUSED</em>
+                      </div>
+                      <div class="flow-preview-panel flow-goal">
+                        <small>GOAL PROGRESS</small>
+                        <strong>ON TRACK</strong>
+                        <span><i></i></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <div class="product-body">
+
+              <p class="status status-active">Created</p>
+
+              <h3>Open Square Flow</h3>
+
+              <p class="category">Productivity &amp; Organization</p>
+
+              <p>
+                A personal productivity workspace that brings task management, daily planning,
+                goal tracking, focus sessions and progress insights together in one place.
+                Flow helps you turn plans into action and stay organized throughout your day.
+              </p>
+
+              <a class="btn btn-primary"
+                href="https://opensquareofficial.github.io/OpenSquareFlow/"
+                target="_blank"
+                rel="noopener noreferrer">
+                Open Flow ↗
+              </a>
+
+              <p class="product-url">
+                <a href="https://opensquareofficial.github.io/OpenSquareFlow/"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  Visit Flow Website
+                </a>
+              </p>
+
+              <button class="btn btn-outline" type="button"
+                onclick="copyProductUrl('https://opensquareofficial.github.io/OpenSquareFlow/', this)">
+                Copy URL
+              </button>
+              <span class="copy-status" aria-live="polite"></span>
+
+            </div>
+          </article>
+
+
+
           <!-- Planned Math Practice Platform -->
           <article class="product">
 
@@ -437,8 +648,8 @@
           <li class="division" id="div-productivity">
             <svg class="icon" aria-hidden="true"><use href="#i-productivity"/></svg>
             <h3>Productivity &amp; Utilities</h3>
-            <p>Calculators, unit converters, everyday digital tools and productivity apps.</p>
-            <p class="stage stage-active">Scientific Calculator and Open Square Convert created</p>
+            <p>Personal productivity workspaces, calculators, unit converters and everyday digital tools.</p>
+            <p class="stage stage-active">Open Square Flow, Scientific Calculator and Open Square Convert created</p>
           </li>
 
           <li class="division" id="div-education">
