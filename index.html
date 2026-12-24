@@ -6,13 +6,13 @@
 
   <title>Open Square | Software Products and Technology</title>
 
-  <meta name="description" content="Open Square builds useful, reliable and accessible software, including productivity tools, calculators and digital products across multiple fields.">
+  <meta name="description" content="Open Square builds useful, reliable and accessible software, including productivity tools, calculators, business analytics and digital products across multiple fields.">
 
   <meta name="theme-color" content="#0a0a0c">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Open Square | Software Products and Technology">
-  <meta property="og:description" content="Explore Open Square products for productivity, calculation and everyday digital work.">
+  <meta property="og:description" content="Explore Open Square products for productivity, calculation, business and everyday digital work.">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0c'/%3E%3Cpath d='M17 7H7v18h18V15' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Crect x='20' y='4' width='8' height='8' fill='%23d91531'/%3E%3C/svg%3E">
 
@@ -144,6 +144,49 @@
       border-radius: inherit;
       background: #d91531;
     }
+    button.btn-outline {
+      background: transparent;
+      color: var(--white);
+      cursor: pointer;
+    }
+    button.btn-outline:hover { background: var(--panel); }
+    .product-body button.btn-outline { margin-top: 0; }
+    .art-pulse {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(14px, 3vw, 26px);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(229, 57, 53, .18), transparent 38%),
+        linear-gradient(145deg, #171719, #09090b);
+    }
+    .pulse-figures {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin: 12px 0 9px;
+    }
+    .pulse-figures .flow-preview-panel strong {
+      display: block;
+      font-size: clamp(15px, 2.4vw, 20px);
+    }
+    .pulse-profit { border-color: rgba(229, 57, 53, .55); }
+    .pulse-chart {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      height: 56px;
+      border-bottom: 1px solid #34343a;
+    }
+    .pulse-chart span {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 100%;
+    }
+    .pulse-chart i { width: 9px; border-radius: 2px 2px 0 0; background: #e5e5e8; }
+    .pulse-chart i + i { background: #e53935; }
     @media (max-width: 380px) {
       .flow-preview-grid { grid-template-columns: 1fr; }
       .flow-preview-side { grid-template-columns: 1fr 1fr; }
@@ -258,7 +301,7 @@
 
           <p class="hero-lead">
             Open Square creates digital products designed around real needs.
-            We are building practical digital tools for productivity, calculation and learning,
+            We are building practical digital tools for productivity, calculation, business and learning,
             with the ambition to create useful software across more fields over time.
           </p>
 
@@ -300,7 +343,7 @@
               </li>
 
               <li>
-                <a class="tile" href="#div-business">
+                <a class="tile tile-active" href="#div-business">
                   <svg class="icon" aria-hidden="true"><use href="#i-business"/></svg>
                   <span>Business</span>
                 </a>
@@ -328,7 +371,7 @@
           </div>
 
           <p class="board-caption">
-            Red marks where we are building first. Dashed squares are room to grow.
+            Red marks where we have created products. Dashed squares are room to grow.
           </p>
 
         </div>
@@ -594,6 +637,80 @@
 
 
 
+          <!-- Created Business Analytics -->
+          <article class="product">
+
+            <a class="calculator-art-link"
+              href="https://opensquareofficial.github.io/OpenSquarePulse/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open Open Square Pulse">
+              <div class="art art-pulse" aria-hidden="true">
+                <div class="flow-preview">
+                  <div class="flow-preview-top">
+                    <span class="flow-preview-brand"><i></i> PULSE</span>
+                    <span class="flow-preview-date">OVERVIEW</span>
+                  </div>
+                  <div class="pulse-figures">
+                    <div class="flow-preview-panel">
+                      <small>REVENUE</small>
+                      <strong>৳84,500</strong>
+                    </div>
+                    <div class="flow-preview-panel pulse-profit">
+                      <small>NET PROFIT</small>
+                      <strong>৳27,300</strong>
+                    </div>
+                  </div>
+                  <div class="pulse-chart">
+                    <span><i style="height:55%"></i><i style="height:40%"></i></span>
+                    <span><i style="height:68%"></i><i style="height:35%"></i></span>
+                    <span><i style="height:62%"></i><i style="height:44%"></i></span>
+                    <span><i style="height:90%"></i><i style="height:50%"></i></span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <div class="product-body">
+
+              <p class="status status-active">Created</p>
+
+              <h3>Open Square Pulse</h3>
+
+              <p class="category">Business &amp; Analytics</p>
+
+              <p>
+                See how your business is really doing. Pulse turns your sales, income and expense
+                records into clear profit figures, charts, reports and simple insights. No account
+                is needed, your records stay in your browser, and it works offline after your first visit.
+                Understand. Analyze. Grow.
+              </p>
+
+              <a class="btn btn-primary"
+                href="https://opensquareofficial.github.io/OpenSquarePulse/"
+                target="_blank"
+                rel="noopener noreferrer">
+                Open Pulse ↗
+              </a>
+
+              <p class="product-url">
+                <a href="https://opensquareofficial.github.io/OpenSquarePulse/"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  Visit Pulse Website
+                </a>
+              </p>
+
+              <button class="btn btn-outline" type="button"
+                onclick="copyProductUrl('https://opensquareofficial.github.io/OpenSquarePulse/', this)">
+                Copy URL
+              </button>
+              <span class="copy-status" aria-live="polite"></span>
+
+            </div>
+          </article>
+
+
           <!-- Planned Math Practice Platform -->
           <article class="product">
 
@@ -669,8 +786,8 @@
           <li class="division" id="div-business">
             <svg class="icon" aria-hidden="true"><use href="#i-business"/></svg>
             <h3>Business &amp; Enterprise</h3>
-            <p>Business management, inventory, billing and workplace productivity software.</p>
-            <p class="stage">Future area</p>
+            <p>Business analytics, management, inventory, billing and workplace productivity software.</p>
+            <p class="stage stage-active">Open Square Pulse created</p>
           </li>
 
           <li class="division" id="div-games">
@@ -900,5 +1017,5 @@
       }
     }
   </script>
-\n</body>
+</body>
 </html>
