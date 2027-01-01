@@ -1,1021 +1,256 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <title>Open Square | Software Products and Technology</title>
-
-  <meta name="description" content="Open Square builds useful, reliable and accessible software, including productivity tools, calculators, business analytics and digital products across multiple fields.">
-
-  <meta name="theme-color" content="#0a0a0c">
-
+  <title>Open Square | Build. Innovate. Simplify.</title>
+  <meta name="description" content="Open Square is a software company building practical web apps: a scientific calculator, unit converter, productivity workspace and business analytics.">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://opensquareofficial.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Open Square | Software Products and Technology">
-  <meta property="og:description" content="Explore Open Square products for productivity, calculation, business and everyday digital work.">
-
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0c'/%3E%3Cpath d='M17 7H7v18h18V15' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Crect x='20' y='4' width='8' height='8' fill='%23d91531'/%3E%3C/svg%3E">
-
+  <meta property="og:site_name" content="Open Square">
+  <meta property="og:title" content="Open Square | Build. Innovate. Simplify.">
+  <meta property="og:description" content="Open Square is a software company building practical web apps: a scientific calculator, unit converter, productivity workspace and business analytics.">
+  <meta property="og:url" content="https://opensquareofficial.github.io/">
+  <meta property="og:image" content="https://opensquareofficial.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Open Square. Build. Innovate. Simplify.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="inter.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="manrope.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="style.css">
-
-  <style>
-    .art-flow {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: clamp(14px, 3vw, 26px);
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 85% 15%, rgba(217, 21, 49, .17), transparent 38%),
-        linear-gradient(145deg, #171719, #09090b);
-    }
-    .flow-preview {
-      width: min(100%, 390px);
-      padding: clamp(13px, 2.4vw, 20px);
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 13px;
-      background: #101012;
-      color: #f5f5f5;
-      box-shadow: 0 14px 35px rgba(0,0,0,.35);
-      text-align: left;
-      font-family: inherit;
-    }
-    .flow-preview-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255,255,255,.09);
-    }
-    .flow-preview-brand {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: .14em;
-    }
-    .flow-preview-brand i {
-      display: inline-block;
-      width: 9px;
-      height: 9px;
-      border-radius: 2px;
-      background: #d91531;
-    }
-    .flow-preview-date {
-      color: #85858d;
-      font-size: 8px;
-      letter-spacing: .12em;
-    }
-    .flow-preview-heading {
-      margin: 14px 0;
-      color: #aaaab2;
-      font-size: clamp(13px, 2vw, 17px);
-    }
-    .flow-preview-heading b { color: #fff; }
-    .flow-preview-grid {
-      display: grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap: 9px;
-    }
-    .flow-preview-panel {
-      min-width: 0;
-      padding: 10px;
-      border: 1px solid rgba(255,255,255,.08);
-      border-radius: 8px;
-      background: #19191d;
-    }
-    .flow-preview-panel small {
-      display: block;
-      margin-bottom: 9px;
-      color: #96969f;
-      font-size: 8px;
-      letter-spacing: .08em;
-    }
-    .flow-tasks > span {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin: 8px 0;
-      color: #e5e5e8;
-      font-size: 9px;
-    }
-    .flow-check, .flow-empty {
-      display: inline-flex;
-      flex: 0 0 12px;
-      width: 12px;
-      height: 12px;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid #d91531;
-      border-radius: 3px;
-      color: #fff;
-      background: #d91531;
-      font-size: 8px;
-      font-style: normal;
-    }
-    .flow-empty { background: transparent; }
-    .flow-preview-side { display: grid; gap: 9px; }
-    .flow-preview-side strong {
-      display: block;
-      font-size: clamp(17px, 2.7vw, 23px);
-      letter-spacing: .03em;
-    }
-    .flow-preview-side em {
-      color: #a5a5ad;
-      font-size: 7px;
-      font-style: normal;
-      letter-spacing: .1em;
-    }
-    .flow-goal strong { font-size: 11px; }
-    .flow-goal > span {
-      display: block;
-      height: 5px;
-      margin-top: 9px;
-      overflow: hidden;
-      border-radius: 5px;
-      background: #34343a;
-    }
-    .flow-goal > span i {
-      display: block;
-      width: 72%;
-      height: 100%;
-      border-radius: inherit;
-      background: #d91531;
-    }
-    button.btn-outline {
-      background: transparent;
-      color: var(--white);
-      cursor: pointer;
-    }
-    button.btn-outline:hover { background: var(--panel); }
-    .product-body button.btn-outline { margin-top: 0; }
-    .art-pulse {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: clamp(14px, 3vw, 26px);
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 85% 15%, rgba(229, 57, 53, .18), transparent 38%),
-        linear-gradient(145deg, #171719, #09090b);
-    }
-    .pulse-figures {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 9px;
-      margin: 12px 0 9px;
-    }
-    .pulse-figures .flow-preview-panel strong {
-      display: block;
-      font-size: clamp(15px, 2.4vw, 20px);
-    }
-    .pulse-profit { border-color: rgba(229, 57, 53, .55); }
-    .pulse-chart {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-around;
-      height: 56px;
-      border-bottom: 1px solid #34343a;
-    }
-    .pulse-chart span {
-      display: flex;
-      align-items: flex-end;
-      gap: 3px;
-      height: 100%;
-    }
-    .pulse-chart i { width: 9px; border-radius: 2px 2px 0 0; background: #e5e5e8; }
-    .pulse-chart i + i { background: #e53935; }
-    @media (max-width: 380px) {
-      .flow-preview-grid { grid-template-columns: 1fr; }
-      .flow-preview-side { grid-template-columns: 1fr 1fr; }
-    }
-  </style>
-
-
+  <script>document.documentElement.classList.add("js")</script>
   <script src="script.js" defer></script>
-
-  <!-- Google AdSense: Load library once -->
-  <script async
-    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9663055801436654"
-    crossorigin="anonymous">
-  </script>
-
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9663055801436654" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Open Square","url":"https://opensquareofficial.github.io/","email":"opensquare.com@gmail.com","slogan":"Build. Innovate. Simplify.","sameAs":["https://github.com/OpenSquareOfficial"]}</script>
 </head>
-
 <body>
-
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Icon library -->
-  <svg class="icon-library" aria-hidden="true" focusable="false">
-
-    <symbol id="logo-mark" viewBox="0 0 32 32">
-      <path d="M17 6H5v21h21V15" fill="none" stroke="currentColor" stroke-width="3.5"/>
-      <rect x="21" y="2" width="9" height="9" fill="#d91531"/>
-    </symbol>
-
-    <symbol id="i-productivity" viewBox="0 0 24 24">
-      <path d="M4 4h16v16H4zM4 9h16M8 13h2M14 13h2M8 17h2M14 17h2"/>
-    </symbol>
-
-    <symbol id="i-education" viewBox="0 0 24 24">
-      <path d="M2 9l10-5 10 5-10 5zM6 11.5V17c3.500 3 8.500 3 12 0v-5.500M22 9v6"/>
-    </symbol>
-
-    <symbol id="i-ai" viewBox="0 0 24 24">
-      <path d="M7 7h10v10H7zM10 10h4v4h-4zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/>
-    </symbol>
-
-    <symbol id="i-business" viewBox="0 0 24 24">
-      <path d="M3 8h18v12H3zM8 8V4h8v4M3 13h18M10 13v2h4v-2"/>
-    </symbol>
-
-    <symbol id="i-games" viewBox="0 0 24 24">
-      <path d="M6 21h12M8 21v-3h8v3M9 18l1-6H8l-1-5h3V4h4v3h3l-1 5h-2l1 6"/>
-    </symbol>
-
-    <symbol id="i-creative" viewBox="0 0 24 24">
-      <path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4M13 20h8"/>
-    </symbol>
-
-    <symbol id="i-mail" viewBox="0 0 24 24">
-      <path d="M3 5h18v14H3zM3 6l9 7 9-7"/>
-    </symbol>
-
-    <symbol id="i-code" viewBox="0 0 24 24">
-      <path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/>
-    </symbol>
-
-  </svg>
-
-
-  <!-- Header -->
   <header class="site-header" id="site-header">
-
     <div class="container header-inner">
-
-      <a class="brand" href="#home" aria-label="Open Square home">
-        <svg class="brand-mark" aria-hidden="true">
-          <use href="#logo-mark"/>
-        </svg>
-        <span>Open Square</span>
-      </a>
-
-      <button class="menu-toggle" type="button"
-        aria-controls="nav-menu"
-        aria-expanded="false"
-        aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-
-      <nav class="nav-menu" id="nav-menu" aria-label="Main">
-        <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#products">Products</a></li>
-          <li><a href="#divisions">Divisions</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
+      <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M17 6H5v21h21V15" fill="none" stroke="currentColor" stroke-width="3.5"/><rect x="21" y="2" width="9" height="9" fill="#d91531"/></svg><span>Open Square</span></a>
+      <button class="menu-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+      <nav class="nav" id="nav-menu" aria-label="Main">
+        <ul><li><a href="./" aria-current="page">Home</a></li><li><a href="products.html">Products</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li class="menu-only"><a href="privacy.html">Privacy Policy</a></li><li class="menu-only"><a href="terms.html">Terms of Service</a></li></ul>
       </nav>
-
     </div>
   </header>
 
-
   <main id="main">
-
-    <!-- Hero -->
-    <section class="hero" id="home" aria-labelledby="hero-title">
-
+    <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
-
-        <div class="hero-copy">
-
-          <p class="eyebrow">
-            <span></span> SOFTWARE PRODUCTS &amp; TECHNOLOGY
-          </p>
-
-          <h1 id="hero-title">Useful software. Thoughtfully built.</h1>
-
-          <p class="hero-lead">
-            Open Square creates digital products designed around real needs.
-            We are building practical digital tools for productivity, calculation, business and learning,
-            with the ambition to create useful software across more fields over time.
-          </p>
-
+        <div>
+          <p class="tagline">Build. Innovate. Simplify.</p>
+          <h1 id="hero-title">Software that makes everyday tasks simpler.</h1>
+          <p class="lead">Open Square is a software company building practical digital products. Calculate, convert, plan your day and understand your business, right in your browser.</p>
           <div class="actions">
-            <a class="btn btn-primary" href="#products">Explore Products</a>
-            <a class="btn btn-outline" href="#about">About Open Square</a>
+            <a class="btn btn-primary" href="#products">Explore our products</a>
+            <a class="btn btn-ghost" href="about.html">About Open Square</a>
           </div>
-
         </div>
-
-
-        <div class="hero-visual">
-
-          <div class="board">
-
-            <span class="board-key" aria-hidden="true"></span>
-
-            <ul class="board-grid" aria-label="Open Square software areas">
-
-              <li>
-                <a class="tile tile-active" href="#div-productivity">
-                  <svg class="icon" aria-hidden="true"><use href="#i-productivity"/></svg>
-                  <span>Productivity</span>
-                </a>
-              </li>
-
-              <li>
-                <a class="tile" href="#div-education">
-                  <svg class="icon" aria-hidden="true"><use href="#i-education"/></svg>
-                  <span>Education</span>
-                </a>
-              </li>
-
-              <li>
-                <a class="tile" href="#div-ai">
-                  <svg class="icon" aria-hidden="true"><use href="#i-ai"/></svg>
-                  <span>AI</span>
-                </a>
-              </li>
-
-              <li>
-                <a class="tile tile-active" href="#div-business">
-                  <svg class="icon" aria-hidden="true"><use href="#i-business"/></svg>
-                  <span>Business</span>
-                </a>
-              </li>
-
-              <li>
-                <a class="tile" href="#div-games">
-                  <svg class="icon" aria-hidden="true"><use href="#i-games"/></svg>
-                  <span>Games</span>
-                </a>
-              </li>
-
-              <li>
-                <a class="tile" href="#div-creative">
-                  <svg class="icon" aria-hidden="true"><use href="#i-creative"/></svg>
-                  <span>Creative</span>
-                </a>
-              </li>
-
-              <li aria-hidden="true"><span class="tile tile-empty"></span></li>
-              <li aria-hidden="true"><span class="tile tile-empty"></span></li>
-              <li aria-hidden="true"><span class="tile tile-empty"></span></li>
-
+        <div>
+          <div class="square">
+            <ul class="square-grid" aria-label="Open Square products">
+              <li><a class="tile" href="#calc"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg><strong>Calc</strong><span>Calculate</span></a></li>
+              <li><a class="tile" href="#convert"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg><strong>Convert</strong><span>Convert units</span></a></li>
+              <li><a class="tile" href="#flow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l2 2 3-3M4 16l2 2 3-3M13 7h7M13 17h7"/></svg><strong>Flow</strong><span>Plan and focus</span></a></li>
+              <li><a class="tile" href="#pulse"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><strong>Pulse</strong><span>Track a business</span></a></li>
             </ul>
+            <a class="square-next" href="#mathroot"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h2.5l3.5 7 4.5-16H21"/><path d="M14.5 11l4 5M18.500 11l-4 5"/></svg><span><strong>MathRoot</strong><small>In development</small></span></a>
           </div>
-
-          <p class="board-caption">
-            Red marks where we have created products. Dashed squares are room to grow.
-          </p>
-
+          <p class="square-caption">Four products you can use today. The red corner is what we are building next.</p>
         </div>
-
       </div>
     </section>
 
+    <section class="section paper" id="products" aria-labelledby="products-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="products-title">Our products</h2>
+          <p class="lead">Each one has a clear job. Open it in your browser, with nothing to install.</p>
+        </div>
+        <ul class="products">
+        <li class="card" id="calc">
+          <a class="card-art" href="https://opensquareofficial.github.io/Calc0.3/" target="_blank" rel="noopener" aria-label="Open Square Calc (opens in a new tab)"><span class="art-calc" aria-hidden="true"><span class="art-screen"><small>sin 30°</small><strong>0.5</strong></span><span class="art-keys"><i>sin</i><i>cos</i><i>tan</i><i>√</i><i>7</i><i>8</i><i>9</i><i>÷</i><i>4</i><i>5</i><i>6</i><i>×</i><i>1</i><i>2</i><i>3</i><i>=</i></span></span></a>
+          <div class="card-body">
+            <div class="card-title"><span class="mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg></span><div><h3>Open Square Calc</h3><p>Productivity &amp; Utilities</p></div></div>
+            <span class="status">Available now</span>
+            <p>A browser-based scientific calculator that makes mathematical calculations convenient and accessible.</p>
+            <ul class="features"><li>Scientific functions and complex numbers</li><li>Degree, radian and gradian modes</li><li>Calculation history and memory</li><li>Number base and unit converters</li></ul>
+            <div class="card-foot">
+              <div class="card-buttons">
+                <a class="btn btn-primary" href="https://opensquareofficial.github.io/Calc0.3/" target="_blank" rel="noopener">Open Calc<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <button class="btn btn-ghost" type="button" data-copy="https://opensquareofficial.github.io/Calc0.3/" aria-label="Copy link to Open Square Calc">Copy link</button>
+              </div>
+              <p class="card-url"><span class="copy-status" role="status"></span><a href="https://opensquareofficial.github.io/Calc0.3/" target="_blank" rel="noopener">opensquareofficial.github.io/<wbr>Calc0.3/</a></p>
+            </div>
+          </div>
+        </li>
+        <li class="card" id="convert">
+          <a class="card-art" href="https://opensquareofficial.github.io/OpenSquareConvert.github.io/" target="_blank" rel="noopener" aria-label="Open Square Convert (opens in a new tab)"><span class="art-convert" aria-hidden="true"><span class="art-row"><strong>1</strong><small>kilometre</small></span><span class="art-swap">⇄</span><span class="art-row"><strong>1000</strong><small>metres</small></span></span></a>
+          <div class="card-body">
+            <div class="card-title"><span class="mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></span><div><h3>Open Square Convert</h3><p>Productivity &amp; Utilities</p></div></div>
+            <span class="status">Available now</span>
+            <p>Convert between units of the seven SI base quantities, from length and mass to temperature.</p>
+            <ul class="features"><li>Seven SI base quantities</li><li>Saved favourites and history</li><li>Adjustable decimal precision</li><li>One tap to copy a result</li></ul>
+            <div class="card-foot">
+              <div class="card-buttons">
+                <a class="btn btn-primary" href="https://opensquareofficial.github.io/OpenSquareConvert.github.io/" target="_blank" rel="noopener">Open Convert<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <button class="btn btn-ghost" type="button" data-copy="https://opensquareofficial.github.io/OpenSquareConvert.github.io/" aria-label="Copy link to Open Square Convert">Copy link</button>
+              </div>
+              <p class="card-url"><span class="copy-status" role="status"></span><a href="https://opensquareofficial.github.io/OpenSquareConvert.github.io/" target="_blank" rel="noopener">opensquareofficial.github.io/<wbr>OpenSquareConvert.github.io/</a></p>
+            </div>
+          </div>
+        </li>
+        <li class="card" id="flow">
+          <a class="card-art" href="https://opensquareofficial.github.io/OpenSquareFlow/" target="_blank" rel="noopener" aria-label="Open Square Flow (opens in a new tab)"><span class="art-app" aria-hidden="true"><span class="art-app-top"><b>Flow</b><span>Today</span></span><span class="art-task done"><i></i>Plan the day</span><span class="art-task done"><i></i>Finish a project</span><span class="art-task"><i></i>Review progress</span><span class="art-timer"><span>Focus session</span><strong>25:00</strong></span></span></a>
+          <div class="card-body">
+            <div class="card-title"><span class="mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l2 2 3-3M4 16l2 2 3-3M13 7h7M13 17h7"/></svg></span><div><h3>Open Square Flow</h3><p>Productivity &amp; Organization</p></div></div>
+            <span class="status">Available now</span>
+            <p>Plan. Focus. Achieve. Keep tasks, daily plans, goals and focus sessions together in one workspace.</p>
+            <ul class="features"><li>Tasks, projects and a daily planner</li><li>Goals with milestones</li><li>Focus timer</li><li>Backup export and import</li></ul>
+            <div class="card-foot">
+              <div class="card-buttons">
+                <a class="btn btn-primary" href="https://opensquareofficial.github.io/OpenSquareFlow/" target="_blank" rel="noopener">Open Flow<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <button class="btn btn-ghost" type="button" data-copy="https://opensquareofficial.github.io/OpenSquareFlow/" aria-label="Copy link to Open Square Flow">Copy link</button>
+              </div>
+              <p class="card-url"><span class="copy-status" role="status"></span><a href="https://opensquareofficial.github.io/OpenSquareFlow/" target="_blank" rel="noopener">opensquareofficial.github.io/<wbr>OpenSquareFlow/</a></p>
+            </div>
+          </div>
+        </li>
+        <li class="card" id="pulse">
+          <a class="card-art" href="https://opensquareofficial.github.io/OpenSquarePulse/" target="_blank" rel="noopener" aria-label="Open Square Pulse (opens in a new tab)"><span class="art-app" aria-hidden="true"><span class="art-app-top"><b>Pulse</b><span>Sample data</span></span><span class="art-figures"><span>Revenue<strong>৳84,500</strong></span><span>Net profit<strong>৳27,300</strong></span></span><span class="art-bars"><i style="height:55%"></i><i style="height:38%"></i><i style="height:68%"></i><i style="height:35%"></i><i style="height:62%"></i><i style="height:44%"></i><i style="height:94%"></i><i style="height:50%"></i></span></span></a>
+          <div class="card-body">
+            <div class="card-title"><span class="mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><div><h3>Open Square Pulse</h3><p>Business &amp; Analytics</p></div></div>
+            <span class="status">Available now</span>
+            <p>Understand. Analyze. Grow. Turn your sales, income and expense records into clear figures.</p>
+            <ul class="features"><li>Profit figures and charts</li><li>Printable reports</li><li>Insights calculated from your records</li><li>No account, works offline after first visit</li></ul>
+            <div class="card-foot">
+              <div class="card-buttons">
+                <a class="btn btn-primary" href="https://opensquareofficial.github.io/OpenSquarePulse/" target="_blank" rel="noopener">Open Pulse<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <button class="btn btn-ghost" type="button" data-copy="https://opensquareofficial.github.io/OpenSquarePulse/" aria-label="Copy link to Open Square Pulse">Copy link</button>
+              </div>
+              <p class="card-url"><span class="copy-status" role="status"></span><a href="https://opensquareofficial.github.io/OpenSquarePulse/" target="_blank" rel="noopener">opensquareofficial.github.io/<wbr>OpenSquarePulse/</a></p>
+            </div>
+          </div>
+        </li>
+        <li class="card card-planned" id="mathroot">
+          <div class="card-art"><span class="art-math" aria-hidden="true"><span class="radical"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h2.5l3.5 7 4.5-16H21"/><path d="M14.5 11l4 5M18.500 11l-4 5"/></svg></span><br><span class="eq">x² − 5x + 6 = 0</span><span class="roots"><span>x = 2</span><span>x = 3</span></span><span class="chapter">Concept preview</span></span></div>
+          <div class="card-body">
+            <div class="card-title"><span class="mark" style="background:var(--red)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h2.5l3.5 7 4.5-16H21"/><path d="M14.5 11l4 5M18.500 11l-4 5"/></svg></span><div><h3>MathRoot</h3><p>Education / Mathematics</p></div></div>
+            <span class="status status-dev">In development</span>
+            <p>Open Square's Math Practice Platform: an educational platform designed to help students in Classes 6–10 learn and practise mathematics.</p>
+            <ul class="features"><li>Planned: mathematics learning resources</li><li>Planned: chapter-based organization</li><li>Planned: practice and interactive learning</li><li>Planned: progress-oriented features</li></ul>
+            <div class="card-foot">
+              <div class="card-buttons"><span class="btn btn-disabled">Not yet available</span></div>
+              <p class="card-url">Part of Open Square. There is no public link yet.</p>
+            </div>
+          </div>
+        </li>
+        <li class="card card-help">
+          <h3>Not sure which one you need?</h3>
+          <p>Start from the job you want to do.</p>
+          <ul>
+            <li><a href="products.html#calc"><span>Work out an expression</span><b>Calc</b></a></li>
+            <li><a href="products.html#convert"><span>Change a unit</span><b>Convert</b></a></li>
+            <li><a href="products.html#flow"><span>Plan your day</span><b>Flow</b></a></li>
+            <li><a href="products.html#pulse"><span>Check business profit</span><b>Pulse</b></a></li>
+          </ul>
+          <a class="btn btn-ghost" href="products.html">Read the product guide</a>
+        </li>
+        </ul>
+      </div>
+    </section>
 
-    <!-- About -->
-    <section class="section section-alt" id="about" aria-labelledby="about-title">
-
+    <section class="section" id="about" aria-labelledby="about-title">
       <div class="container split">
-
         <div>
           <h2 id="about-title">About Open Square</h2>
-
-          <p class="lead">
-            We are an independent software brand focused on creating and publishing our own digital products.
-          </p>
-
-          <p class="mission">
-            Our purpose is simple: make software that is useful, dependable and easier to use.
-          </p>
+          <p class="lead">We are an independent software brand that creates and publishes its own digital products, in productivity, calculation, business and learning.</p>
+          <div class="actions"><a class="btn btn-ghost" href="about.html">Read more about us</a></div>
         </div>
-
-        <dl class="approach">
-
-          <div>
-            <dt>Start with a real problem</dt>
-            <dd>Each product should have a clear job and a clear person it helps.</dd>
-          </div>
-
-          <div>
-            <dt>Make it reliable</dt>
-            <dd>We value software that behaves as expected and is easy to understand.</dd>
-          </div>
-
-          <div>
-            <dt>Keep it accessible</dt>
-            <dd>Good tools should be comfortable to use on a small phone as well as a large screen.</dd>
-          </div>
-
-          <div>
-            <dt>Keep improving</dt>
-            <dd>Releasing a product is the start of the work. We plan to refine what we build.</dd>
-          </div>
-
-        </dl>
-
-      </div>
-    </section>
-
-
-    <!-- Products -->
-    <section class="section" id="products" aria-labelledby="products-title">
-
-      <div class="container">
-
-        <div class="section-head">
-          <h2 id="products-title">Our Products</h2>
-
-          <p>
-            Explore the software we have created to make everyday tasks simpler, more organized and more accessible.
-          </p>
-        </div>
-
-
-        <div class="products">
-
-          <!-- Published Scientific Calculator -->
-          <article class="product product-featured">
-
-            <a class="calculator-art-link"
-              href="https://opensquareofficial.github.io/Calc0.3/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open Scientific Calculator">
-
-              <div class="art art-calculator" aria-hidden="true">
-
-                <div class="calc">
-
-                  <div class="calc-screen">
-                    <small>sin 30°</small>
-                    <strong>0.5</strong>
-                  </div>
-
-                  <div class="calc-keys">
-                    <span>sin</span><span>cos</span><span>tan</span><span>√</span>
-                    <span>7</span><span>8</span><span>9</span><span>÷</span>
-                    <span>4</span><span>5</span><span>6</span><span>×</span>
-                    <span>1</span><span>2</span><span>3</span><span class="key-equals">=</span>
-                  </div>
-
-                </div>
-              </div>
-            </a>
-
-
-            <div class="product-body">
-
-              <p class="status status-active">Created</p>
-
-              <h3>Scientific Calculator</h3>
-
-              <p class="category">Productivity &amp; Utilities</p>
-
-              <p>
-                A browser-based scientific calculator designed to make mathematical calculations convenient and accessible.
-              </p>
-
-              <a class="btn btn-primary"
-                href="https://opensquareofficial.github.io/Calc0.3/"
-                target="_blank"
-                rel="noopener noreferrer">
-                Open Calculator ↗
-              </a>
-
-              <p class="product-url">
-                <a href="https://opensquareofficial.github.io/Calc0.3/"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                  Visit Calculator Website
-                </a>
-              </p>
-
-              <button class="btn btn-outline" type="button"
-                onclick="copyProductUrl('https://opensquareofficial.github.io/Calc0.3/', this)">
-                Copy URL
-              </button>
-              <span class="copy-status" aria-live="polite"></span>
-
-            </div>
-          </article>
-
-
-          <!-- Created Unit Converter -->
-          <article class="product">
-
-            <a class="calculator-art-link"
-              href="https://opensquareofficial.github.io/OpenSquareConvert.github.io/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open Open Square Convert">
-              <div class="art art-converter" aria-hidden="true">
-                <span class="unit"><strong>1</strong> km</span>
-                <span class="swap">⇄</span>
-                <span class="unit"><strong>1000</strong> m</span>
-              </div>
-            </a>
-
-            <div class="product-body">
-
-              <p class="status status-active">Created</p>
-
-              <h3>Open Square Convert</h3>
-
-              <p class="category">Productivity &amp; Utilities</p>
-
-              <p>A convenient tool for converting different measurement units.</p>
-
-              <a class="btn btn-primary"
-                href="https://opensquareofficial.github.io/OpenSquareConvert.github.io/"
-                target="_blank"
-                rel="noopener noreferrer">
-                Open Converter ↗
-              </a>
-
-              <p class="product-url">
-                <a href="https://opensquareofficial.github.io/OpenSquareConvert.github.io/"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                  Visit Converter Website
-                </a>
-              </p>
-
-              <button class="btn btn-outline" type="button"
-                onclick="copyProductUrl('https://opensquareofficial.github.io/OpenSquareConvert.github.io/', this)">
-                Copy URL
-              </button>
-              <span class="copy-status" aria-live="polite"></span>
-
-            </div>
-          </article>
-
-
-          <!-- Created Productivity Workspace -->
-          <article class="product">
-
-            <a class="calculator-art-link"
-              href="https://opensquareofficial.github.io/OpenSquareFlow/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open Open Square Flow">
-              <div class="art art-flow" aria-hidden="true">
-                <div class="flow-preview">
-                  <div class="flow-preview-top">
-                    <span class="flow-preview-brand"><i></i> FLOW</span>
-                    <span class="flow-preview-date">MY WORKSPACE</span>
-                  </div>
-                  <div class="flow-preview-heading">Good day. <b>Make it count.</b></div>
-                  <div class="flow-preview-grid">
-                    <div class="flow-preview-panel flow-tasks">
-                      <small>TODAY'S TASKS</small>
-                      <span><i class="flow-check">✓</i> Plan the day</span>
-                      <span><i class="flow-check">✓</i> Finish a project</span>
-                      <span><i class="flow-empty"></i> Review progress</span>
-                    </div>
-                    <div class="flow-preview-side">
-                      <div class="flow-preview-panel">
-                        <small>FOCUS SESSION</small>
-                        <strong>25:00</strong>
-                        <em>STAY FOCUSED</em>
-                      </div>
-                      <div class="flow-preview-panel flow-goal">
-                        <small>GOAL PROGRESS</small>
-                        <strong>ON TRACK</strong>
-                        <span><i></i></span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </a>
-
-            <div class="product-body">
-
-              <p class="status status-active">Created</p>
-
-              <h3>Open Square Flow</h3>
-
-              <p class="category">Productivity &amp; Organization</p>
-
-              <p>
-                A personal productivity workspace that brings task management, daily planning,
-                goal tracking, focus sessions and progress insights together in one place.
-                Flow helps you turn plans into action and stay organized throughout your day.
-              </p>
-
-              <a class="btn btn-primary"
-                href="https://opensquareofficial.github.io/OpenSquareFlow/"
-                target="_blank"
-                rel="noopener noreferrer">
-                Open Flow ↗
-              </a>
-
-              <p class="product-url">
-                <a href="https://opensquareofficial.github.io/OpenSquareFlow/"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                  Visit Flow Website
-                </a>
-              </p>
-
-              <button class="btn btn-outline" type="button"
-                onclick="copyProductUrl('https://opensquareofficial.github.io/OpenSquareFlow/', this)">
-                Copy URL
-              </button>
-              <span class="copy-status" aria-live="polite"></span>
-
-            </div>
-          </article>
-
-
-
-          <!-- Created Business Analytics -->
-          <article class="product">
-
-            <a class="calculator-art-link"
-              href="https://opensquareofficial.github.io/OpenSquarePulse/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open Open Square Pulse">
-              <div class="art art-pulse" aria-hidden="true">
-                <div class="flow-preview">
-                  <div class="flow-preview-top">
-                    <span class="flow-preview-brand"><i></i> PULSE</span>
-                    <span class="flow-preview-date">OVERVIEW</span>
-                  </div>
-                  <div class="pulse-figures">
-                    <div class="flow-preview-panel">
-                      <small>REVENUE</small>
-                      <strong>৳84,500</strong>
-                    </div>
-                    <div class="flow-preview-panel pulse-profit">
-                      <small>NET PROFIT</small>
-                      <strong>৳27,300</strong>
-                    </div>
-                  </div>
-                  <div class="pulse-chart">
-                    <span><i style="height:55%"></i><i style="height:40%"></i></span>
-                    <span><i style="height:68%"></i><i style="height:35%"></i></span>
-                    <span><i style="height:62%"></i><i style="height:44%"></i></span>
-                    <span><i style="height:90%"></i><i style="height:50%"></i></span>
-                  </div>
-                </div>
-              </div>
-            </a>
-
-            <div class="product-body">
-
-              <p class="status status-active">Created</p>
-
-              <h3>Open Square Pulse</h3>
-
-              <p class="category">Business &amp; Analytics</p>
-
-              <p>
-                See how your business is really doing. Pulse turns your sales, income and expense
-                records into clear profit figures, charts, reports and simple insights. No account
-                is needed, your records stay in your browser, and it works offline after your first visit.
-                Understand. Analyze. Grow.
-              </p>
-
-              <a class="btn btn-primary"
-                href="https://opensquareofficial.github.io/OpenSquarePulse/"
-                target="_blank"
-                rel="noopener noreferrer">
-                Open Pulse ↗
-              </a>
-
-              <p class="product-url">
-                <a href="https://opensquareofficial.github.io/OpenSquarePulse/"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                  Visit Pulse Website
-                </a>
-              </p>
-
-              <button class="btn btn-outline" type="button"
-                onclick="copyProductUrl('https://opensquareofficial.github.io/OpenSquarePulse/', this)">
-                Copy URL
-              </button>
-              <span class="copy-status" aria-live="polite"></span>
-
-            </div>
-          </article>
-
-
-          <!-- Planned Math Practice Platform -->
-          <article class="product">
-
-            <div class="art art-practice" aria-hidden="true">
-              <span class="question">3x + 4 = 19</span>
-              <span class="answer">x = 5</span>
-            </div>
-
-            <div class="product-body">
-
-              <p class="status">Planned</p>
-
-              <h3>Math Practice Platform</h3>
-
-              <p class="category">Education &amp; Learning</p>
-
-              <p>
-                An educational platform designed to help students practise mathematics.
-              </p>
-
-              <button class="btn btn-disabled" type="button" disabled>
-                Not yet available
-              </button>
-
-            </div>
-          </article>
-
+        <div id="vision">
+          <h2 class="visually-hidden">Our mission and vision</h2>
+          <dl class="defs">
+            <div><dt>Our mission</dt><dd>Make software that is useful, dependable and easier to use.</dd></div>
+            <div><dt>Our vision</dt><dd>Grow into a software company known for products that solve real problems, respect people's time and earn their trust.</dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
-
-    <!-- Divisions -->
-    <section class="section section-alt" id="divisions" aria-labelledby="divisions-title">
-
+    <section class="section paper" id="why" aria-labelledby="why-title">
       <div class="container">
-
-        <div class="section-head">
-
-          <h2 id="divisions-title">Software divisions</h2>
-
-          <p>
-            Our interests span several fields.
-            These divisions describe our areas of focus, not a claim that products in each area are already available.
-          </p>
-
-        </div>
-
-
-        <ul class="divisions">
-
-          <li class="division" id="div-productivity">
-            <svg class="icon" aria-hidden="true"><use href="#i-productivity"/></svg>
-            <h3>Productivity &amp; Utilities</h3>
-            <p>Personal productivity workspaces, calculators, unit converters and everyday digital tools.</p>
-            <p class="stage stage-active">Open Square Flow, Scientific Calculator and Open Square Convert created</p>
-          </li>
-
-          <li class="division" id="div-education">
-            <svg class="icon" aria-hidden="true"><use href="#i-education"/></svg>
-            <h3>Education &amp; Learning</h3>
-            <p>Educational apps, mathematics tools, quiz platforms and learning software.</p>
-            <p class="stage">Practice platform planned</p>
-          </li>
-
-          <li class="division" id="div-ai">
-            <svg class="icon" aria-hidden="true"><use href="#i-ai"/></svg>
-            <h3>Artificial Intelligence</h3>
-            <p>AI-powered applications, intelligent assistants and automation tools.</p>
-            <p class="stage">Future area</p>
-          </li>
-
-          <li class="division" id="div-business">
-            <svg class="icon" aria-hidden="true"><use href="#i-business"/></svg>
-            <h3>Business &amp; Enterprise</h3>
-            <p>Business analytics, management, inventory, billing and workplace productivity software.</p>
-            <p class="stage stage-active">Open Square Pulse created</p>
-          </li>
-
-          <li class="division" id="div-games">
-            <svg class="icon" aria-hidden="true"><use href="#i-games"/></svg>
-            <h3>Games &amp; Interactive Software</h3>
-            <p>Strategy games, chess applications and interactive experiences.</p>
-            <p class="stage">Future area</p>
-          </li>
-
-          <li class="division" id="div-creative">
-            <svg class="icon" aria-hidden="true"><use href="#i-creative"/></svg>
-            <h3>Creative &amp; Communication</h3>
-            <p>Writing applications, presentation tools and creative utilities.</p>
-            <p class="stage">Future area</p>
-          </li>
-
+        <div class="section-head"><h2 id="why-title">Why Open Square</h2></div>
+        <ul class="reasons">
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.500h.01"/></svg><h3>Opens in your browser</h3><p>No download or app store step. Open a link and start working.</p></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>Your work stays close</h3><p>History, tasks and business records are saved in your own browser. <a href="privacy.html#apps">See the details</a>.</p></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.500" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg><h3>Made for phones too</h3><p>Layouts adapt from a small Android screen up to a desktop monitor.</p></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3H4v8l9 9 8-8z"/><path d="M8 7.500h.01"/></svg><h3>Honest about status</h3><p>What is still being built is labelled that way, so you know what you can use today.</p></li>
         </ul>
       </div>
     </section>
-
-
-    <!-- Vision -->
-    <section class="section vision" id="vision" aria-labelledby="vision-title">
-
-      <div class="container">
-
-        <p class="eyebrow eyebrow-light">
-          <span></span> THE OPEN SQUARE APPROACH
-        </p>
-
-        <h2 id="vision-title">
-          Build with purpose. Improve with every release.
-        </h2>
-
-        <p class="vision-lead">
-          We aim to grow into a software company known for products that solve real problems, respect people's time and earn their trust.
-        </p>
-
-        <ul class="principles">
-
-          <li>
-            <h3>Innovation with a purpose</h3>
-            <p>Try new ideas when they make a task simpler or clearer.</p>
-          </li>
-
-          <li>
-            <h3>Useful technology</h3>
-            <p>Judge a product by the problem it solves for the person using it.</p>
-          </li>
-
-          <li>
-            <h3>Continuous improvement</h3>
-            <p>Learn from each release and make the next version better.</p>
-          </li>
-
-          <li>
-            <h3>Many industries</h3>
-            <p>Grow carefully into new fields where good software can serve people.</p>
-          </li>
-
-        </ul>
-
-      </div>
-    </section>
-
-
-    <!-- =========================================
-         GOOGLE ADSENSE ADVERTISEMENT
-         Dedicated space between Vision and Contact
-         ========================================= -->
 
     <section class="ad-section" aria-label="Advertisement">
-
       <div class="container">
-
-        <div class="ad-container"
-          style="width:100%; max-width:100%; margin:0 auto; text-align:center;">
-
-          <ins class="adsbygoogle"
-            style="display:block"
-            data-ad-client="ca-pub-9663055801436654"
-            data-ad-slot="8831325945"
-            data-ad-format="auto"
-            data-full-width-responsive="true">
-          </ins>
-
-          <script>
-            (adsbygoogle = window.adsbygoogle || []).push({});
-          </script>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- Contact -->
-    <section class="section" id="contact" aria-labelledby="contact-title">
-
-      <div class="container split">
-
-        <div>
-
-          <h2 id="contact-title">Get in touch</h2>
-
-          <p class="lead">
-            Have feedback about a product or an idea for a problem software could solve?
-            Get in touch through our public channels.
-          </p>
-
-        </div>
-
-
-        <ul class="contact-list">
-
-          <li>
-
-            <svg class="icon" aria-hidden="true">
-              <use href="#i-mail"/>
-            </svg>
-
-            <div>
-              <h3>Email</h3>
-              <p id="email-slot">opensquare.com@gmail.com</p>
-            </div>
-
-          </li>
-
-
-          <li>
-
-            <svg class="icon" aria-hidden="true">
-              <use href="#i-code"/>
-            </svg>
-
-            <div>
-              <h3>GitHub</h3>
-
-              <p>
-                <a href="https://github.com/OpenSquareOfficial"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                  github.com/OpenSquareOfficial
-                  <span class="visually-hidden">(opens in a new tab)</span>
-                </a>
-              </p>
-
-            </div>
-
-          </li>
-
-        </ul>
-
+        <p class="ad-label">Advertisement</p>
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9663055801436654" data-ad-slot="8831325945" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
       </div>
     </section>
 
+    <section class="section band" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 id="contact-title">Get in touch</h2>
+        <p class="lead">Found a problem, or have an idea for something software could solve? We would like to hear it.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:opensquare.com@gmail.com">Email us</a>
+          <a class="btn btn-ghost" href="contact.html">Contact details</a>
+        </div>
+      </div>
+    </section>
   </main>
 
-
-  <!-- Footer -->
   <footer class="site-footer">
-
-    <div class="container footer-grid">
-
-      <div>
-
-        <a class="brand" href="#home" aria-label="Open Square home">
-
-          <svg class="brand-mark" aria-hidden="true">
-            <use href="#logo-mark"/>
-          </svg>
-
-          <span>Open Square</span>
-
-        </a>
-
-        <p>Useful software, built around real needs.</p>
-
-      </div>
-
-
-      <nav aria-label="Footer">
-
-        <ul class="footer-links">
-
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#products">Products</a></li>
-          <li><a href="#divisions">Divisions</a></li>
-          <li><a href="#contact">Contact</a></li>
-
-          <li>
-            <a href="https://github.com/OpenSquareOfficial"
-              target="_blank"
-              rel="noopener noreferrer">
-              GitHub
-            </a>
-          </li>
-
-        </ul>
-
-      </nav>
-
-    </div>
-
-
     <div class="container">
-
-      <p class="copyright">
-        © <span id="year">2026</span> Open Square. All rights reserved.
-      </p>
-
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M17 6H5v21h21V15" fill="none" stroke="currentColor" stroke-width="3.5"/><rect x="21" y="2" width="9" height="9" fill="#d91531"/></svg><span>Open Square</span></a>
+          <p>Build. Innovate. Simplify.</p>
+        </div>
+        <nav aria-label="Products">
+          <h2>Products</h2>
+          <ul>
+            <li><a href="https://opensquareofficial.github.io/Calc0.3/" target="_blank" rel="noopener">Open Square Calc</a></li>
+            <li><a href="https://opensquareofficial.github.io/OpenSquareConvert.github.io/" target="_blank" rel="noopener">Open Square Convert</a></li>
+            <li><a href="https://opensquareofficial.github.io/OpenSquareFlow/" target="_blank" rel="noopener">Open Square Flow</a></li>
+            <li><a href="https://opensquareofficial.github.io/OpenSquarePulse/" target="_blank" rel="noopener">Open Square Pulse</a></li>
+            <li><a href="products.html#mathroot">MathRoot (in development)</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Company">
+          <h2>Company</h2>
+          <ul>
+            <li><a href="./">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://github.com/OpenSquareOfficial" target="_blank" rel="noopener">GitHub</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Legal">
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="copyright">© <span id="year">2027</span> Open Square. All rights reserved.</p>
     </div>
-
   </footer>
-
-
-  <script>
-    async function copyProductUrl(url, button) {
-      const status = button.nextElementSibling;
-      try {
-        await navigator.clipboard.writeText(url);
-        status.textContent = "URL copied!";
-      } catch (error) {
-        status.textContent = "Copy unavailable. Please copy the website link manually.";
-      }
-    }
-  </script>
 </body>
 </html>
